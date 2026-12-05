@@ -37,10 +37,10 @@
     "build:cv-pdf": "node scripts/build-cv-pdf.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.6",
-    "@sentry/browser": "^11.20.0",
+    "@astrojs/sitemap": "^3.7.7",
+    "@sentry/browser": "^11.22.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "gsap": "^3.15.1",
     "postprocessing": "^6.39.6",
     "tailwindcss": "^4.3.3",
