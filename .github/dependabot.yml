@@ -13,20 +13,20 @@ updates:
       # `npm ci` fail on the ERESOLVE peer conflict (this is what turned the
       # first dev-group PR red in ~7s, before any script ran). Remove this entry
       # once @astrojs/check ships a release that peers typescript 7.
-      # Re-checked 2026-10-22 against 0.9.12 (latest): peer is still
+      # Re-checked 2026-12-23 against 0.9.12 (latest): peer is still
       # "^5.0.0 || ^6.0.0", so the hold stands. typescript-eslint is also a
-      # blocker: 8.72.0 (latest) peers typescript ">=4.8.4 <6.1.0".
+      # blocker: 8.77.0 (latest) peers typescript ">=4.8.4 <6.1.0".
       # Verify with `npm view @astrojs/check peerDependencies` and
       # `npm view typescript-eslint peerDependencies` before removing it — a
       # bump to either package alone is not evidence the peer moved.
       - dependency-name: 'typescript'
         update-types: ['version-update:semver-major']
-      # three is held at 0.186.x: `postprocessing` (the home field's bloom)
-      # peers "three >= 0.168 < 0.187", so a 0.187+ bump makes `npm ci` fail
+      # three is held at 0.187.x: `postprocessing` (the home field's bloom)
+      # peers "three >= 0.168 < 0.188", so a 0.188+ bump makes `npm ci` fail
       # on the ERESOLVE peer conflict. Lift the hold one minor at a time as
       # pmndrs/postprocessing widens the peer range; it moves in single-minor
-      # steps (6.39.5 took it from < 0.186 to < 0.187). Re-checked 2026-10-22
-      # against 6.39.5 (latest). Verify with
+      # steps (6.39.6 took it from < 0.187 to < 0.188). Re-checked 2026-12-23
+      # against 6.39.6 (latest). Verify with
       # `npm view postprocessing peerDependencies` before changing it.
       - dependency-name: 'three'
         update-types:
