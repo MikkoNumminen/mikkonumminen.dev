@@ -4,7 +4,11 @@
 **Date:** 2026-06-13
 **Decided by:** repo owner
 
-> **Update (2026-10-22):** the Node floor is now **24.22.1**, the line patched
+> **Update (2026-12-23):** the Node floor is now **26.15.1** (`.nvmrc`
+> `26.15.1`, `engines` `^26.15.1`). Node 26 is LTS and Vercel now builds and
+> runs it by default, so the reason below for staying on 24 no longer holds.
+
+> **Update (2026-10-22):** the Node floor moved to **24.22.1**, the line patched
 > by the 2026-10-21 Node.js security release (`.nvmrc` `24.22.1`, `engines`
 > `^24.22.1`). Node 24 rather than 26: Vercel builds offer only 24.x and 22.x,
 > and 26.x reaches Active LTS on 2026-10-28. "CI, local, and Vercel all run 22"
