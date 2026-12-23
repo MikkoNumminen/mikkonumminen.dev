@@ -9,7 +9,7 @@ written down so it's reproducible (by a human or an automated agent).
 ## Setup
 
 ```bash
-nvm use            # Node 26.15.1 (pinned in .nvmrc)
+nvm use            # Node 26.15.1 (pinned in .nvmrc; Volta switches by itself)
 npm install
 npm run dev        # http://localhost:4321
 ```

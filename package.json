@@ -6,6 +6,9 @@
   "engines": {
     "node": "^26.15.1"
   },
+  "volta": {
+    "node": "26.15.1"
+  },
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
