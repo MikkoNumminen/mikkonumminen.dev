@@ -148,10 +148,11 @@ npm run dev           # http://localhost:4321
 npm run build         # build to dist/
 npm run preview       # preview the production build
 npm run typecheck     # astro check
-npm run verify        # the CI `check` job in one command (typecheck → format:check → lint → test:coverage → build)
+npm run verify        # the CI `check` job in one command, after check:commits (typecheck → format:check → lint → test:coverage → build)
 npm run verify:backend # the CI `chat-backend` job (ruff → mypy → pytest); needs the Python dev deps installed
 npm run verify:e2e    # the CI `Scene smoke (Playwright)` job (install chromium → build → test:e2e)
 npm run check:env     # verify Node version + deps are ready on a fresh clone
+npm run check:commits # refuse commits carrying an e-mail address that is not on the allow-list
 npm run lint          # eslint
 npm run format        # prettier --write across src/
 npm run format:check  # prettier --check (CI-friendly)
@@ -202,6 +203,7 @@ public/           Static assets: favicon, OG images, robots, audio
   data/           Build-synced registry JSON consumed by the terminal `skills` command
 scripts/
   check-env.mjs                Fresh-clone sanity check: Node version + deps (npm run check:env)
+  check-commit-identity.mjs    Allow-list check on commit e-mail addresses (npm run check:commits, CI)
   build-og.mjs                 OG image rasterizer
   sync-skill-registry.mjs      Copy latest dated SKILL-REGISTRY-*.json into public/data/
   apply-measurement-overlay.mjs  Layer transcript measurements onto the registry
@@ -220,6 +222,7 @@ scripts/
     escape.mjs                 Shared HTML escaper + http(s) URL allowlist
     cli-args.mjs               Tiny argv parser (tested)
     node-version.mjs           Semver-minimum check backing check-env (tested)
+    commit-identity.mjs        Allowed commit addresses and trailer parsing (tested)
     scoreboard-stats.mjs       Scoreboard aggregation (tested)
     transcript-tokens.mjs      ~/.claude transcript token accounting (tested)
 ```

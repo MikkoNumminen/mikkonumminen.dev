@@ -9,10 +9,21 @@ written down so it's reproducible (by a human or an automated agent).
 ## Setup
 
 ```bash
-nvm use            # Node 26.15.1 (pinned in .nvmrc)
+nvm use            # Node 26.15.1 (pinned in .nvmrc; Volta switches by itself)
 npm install
 npm run dev        # http://localhost:4321
 ```
+
+Set the commit identity once per clone. The repository is public, and without
+this git takes an address from the machine's login:
+
+```bash
+git config --local user.name MikkoNumminen
+git config --local user.email "78312739+MikkoNumminen@users.noreply.github.com"
+```
+
+`npm run check:commits` checks the commits a branch adds; `npm run verify` and
+the `commit-identity` CI job run it too.
 
 ## The gates (must pass before merge)
 
