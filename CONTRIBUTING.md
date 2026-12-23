@@ -14,6 +14,17 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
+Set the commit identity once per clone. The repository is public, and without
+this git takes an address from the machine's login:
+
+```bash
+git config --local user.name MikkoNumminen
+git config --local user.email "78312739+MikkoNumminen@users.noreply.github.com"
+```
+
+`npm run check:commits` checks the commits a branch adds; `npm run verify` and
+the `commit-identity` CI job run it too.
+
 ## The gates (must pass before merge)
 
 CI runs these on every PR, on Node 26, in this order — run them locally first:

@@ -20,6 +20,12 @@ These rules have been violated repeatedly. They are hard walls, not preferences.
   ADRs and a published skills catalog. What this repository will not do is
   enter Claude as an author in git metadata or as a contributor on GitHub, and
   a `Co-Authored-By` trailer is exactly what GitHub reads to build that list.
+- **Commit only with the owner's GitHub noreply address.** The repo is public
+  and an address in a commit stays there. Without a configured identity git
+  invents one from the machine's login, so set it in every new clone
+  ([`CONTRIBUTING.md`](CONTRIBUTING.md), Setup). `npm run check:commits` and the
+  `commit-identity` CI job refuse any author, committer or trailer address that
+  is not in [`scripts/lib/commit-identity.mjs`](scripts/lib/commit-identity.mjs).
 - **PR title format**: `<type>(<scope>): <imperative>` — `feat(hero):`, `fix(projects):`, `chore(projects):`, `docs(readme):`. Match recent merged PR titles.
 - **Translate locales last.** While iterating on user-facing copy, edit only `src/i18n/locales/en.ts`. Mirror to `fi.ts` once the English text is approved (Swedish was removed in 2026-08) — translating every iteration is wasted work.
 - **Delegate routine subtasks to the cost-routing agents (`~/.claude/agents/`) instead of doing them inline.** Bright-line triggers, not a preference: a Grep/Read fan-out across 3+ files → `scout`; the same edit repeated across 3+ files, or an already-specified mechanical change + its verify → `mechanic`; a formatter/lint pass → `tidy`; writing tests in an existing pattern → `test-writer`; extracting/aggregating log/JSONL/CSV → `log-miner`; drafting a commit/PR body from a diff → `scribe`. Each agent is pinned to the cheapest model **and** effort for its job, so delegating a mechanical task is strictly cheaper than running it in this session — the win holds even at high session effort. Keep on the main (Opus) session — or `architect` when it needs a written plan first — only the correctness-critical logic (auth, RAG containment, concurrency) and deciding the *shape* of the work.
@@ -38,7 +44,7 @@ These rules have been violated repeatedly. They are hard walls, not preferences.
 - **Astro 7 + Three.js + GSAP + Tailwind v4.** Three.js scenes live in `src/lib/three/`; dynamically imported and skipped on small viewports / `prefers-reduced-motion`.
 - **Audio orchestration is centralized.** `BackgroundAudio.astro` owns the music bed and dispatches `bg-audio:state` events that voice layers listen for. Locale-keyed audio files live in `public/audio/` (`voice-landing-<locale>.mp3`, `voice-projects-<locale>.mp3`; only the `en` pair is recorded today), and blog narration in `public/audio/blog/<slug>-<locale>.mp3` (`en` and `fi`) keyed by entry as well as locale, gated by the required `hasAudio` frontmatter flag. Missing locale files 404 silently — the `voice.play()` try/catch handles it.
 - **`prefers-reduced-motion: reduce`** is honored by Three.js scenes (skipped entirely) and voiceover layers (suppressed). Music continues; toggling-on at runtime requires a reload.
-- **Run `npm run verify` before pushing.** It is the CI chain in one command: `typecheck`, `format:check`, `lint`, `test:coverage`, `build`. CI gates on all five, so `typecheck && lint` alone is not enough to know a push is green. Backend changes have their own gate, `npm run verify:backend` (ruff, mypy, pytest). Run `npm run format` if you've edited anything substantial.
+- **Run `npm run verify` before pushing.** It is `check:commits` and then the CI chain in one command: `typecheck`, `format:check`, `lint`, `test:coverage`, `build`. CI gates on all five, so `typecheck && lint` alone is not enough to know a push is green. Backend changes have their own gate, `npm run verify:backend` (ruff, mypy, pytest). Run `npm run format` if you've edited anything substantial.
 
 ## Where to look
 

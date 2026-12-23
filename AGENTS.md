@@ -246,5 +246,5 @@ npm run test:coverage # vitest + coverage ratchet (this is the CI test step)
 npm run test:e2e      # Playwright scene smoke (build first; needs a browser)
 npm run format        # prettier --write (run before pushing)
 npm run format:check  # prettier --check (CI gate)
-npm run verify        # the five steps above (typecheck → format:check → lint → test:coverage → build) in one command — run this before pushing instead of running each separately and stopping at the first green one
+npm run verify        # check:commits, then the five steps above (typecheck → format:check → lint → test:coverage → build) in one command — run this before pushing instead of running each separately and stopping at the first green one
 ```
